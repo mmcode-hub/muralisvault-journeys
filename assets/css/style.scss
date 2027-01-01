@@ -1,0 +1,279 @@
+---
+---
+
+@charset "utf-8";
+
+/* =========================================
+   MURALISVAULT - JOURNEYS & EXPLORATIONS
+   ========================================= */
+
+:root {
+  --primary: #17365d;
+  --secondary: #007c91;
+  --background: #f4f7fa;
+  --text: #263238;
+  --white: #ffffff;
+  --light-blue: #eaf1f6;
+}
+
+/* =========================================
+   GENERAL STYLING
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.site-header {
+  background: var(--primary);
+  color: var(--white);
+  padding: 15px 5%;
+}
+
+.header-container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-logo {
+  width: 75px;
+  height: auto;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.brand-text p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: #dce7f0;
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.main-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 20px;
+  padding: 12px 0 5px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.main-navigation a {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.main-navigation a:hover {
+  color: #80d5df;
+}
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
+.site-content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 25px;
+}
+
+section {
+  margin-bottom: 45px;
+}
+
+h1, h2, h3 {
+  color: var(--primary);
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+
+.hero-section {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 25px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-content h2 {
+  font-size: 40px;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.hero-content p {
+  font-size: 19px;
+  color: var(--white);
+}
+
+/* =========================================
+   EXPLORATION CARDS
+   ========================================= */
+
+.exploration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.exploration-card {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.exploration-card:hover {
+  transform: translateY(-5px);
+}
+
+.exploration-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.exploration-card-content {
+  padding: 20px;
+}
+
+.exploration-card h3 {
+  margin-top: 0;
+}
+
+/* =========================================
+   RECENT EXPLORATIONS
+   ========================================= */
+
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.recent-item {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* =========================================
+   IMAGE GALLERY
+   ========================================= */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.site-footer {
+  background: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 40px;
+}
+
+.site-footer p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .site-brand {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .brand-text h1 {
+    font-size: 23px;
+  }
+
+  .main-navigation {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .exploration-grid,
+  .recent-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    min-height: 320px;
+  }
+
+  .hero-content h2 {
+    font-size: 29px;
+  }
+
+  .site-content {
+    padding: 20px 15px;
+  }
+}
