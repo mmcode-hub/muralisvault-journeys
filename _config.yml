@@ -1,0 +1,36 @@
+# =====================================
+# MURALISVAULT - JOURNEYS & EXPLORATIONS
+# =====================================
+
+title: "MuralisVault | Journeys & Explorations"
+
+description: "Exploring Places, Discovering History and Preserving Heritage"
+
+url: "https://journeys.muralisvault.in"
+baseurl: ""
+
+author:
+  name: "Dr. Muralidharan Murugesan"
+
+# Website settings
+lang: en
+timezone: Asia/Kolkata
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:categories/:title/
+
+# Collections and defaults
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
+
+# Exclude unnecessary files
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
