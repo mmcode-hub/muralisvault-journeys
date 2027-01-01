@@ -1,0 +1,263 @@
+---
+layout: default
+title: Journeys & Explorations
+description: Exploring Places, Discovering History and Preserving Heritage.
+---
+
+<!-- =================================
+     HERO SECTION
+================================= -->
+
+<section class="hero-section"
+  style="background-image:
+  linear-gradient(rgba(10,25,45,0.55), rgba(10,25,45,0.65)),
+  url('{{ '/assets/images/temple-card.jpg' | relative_url }}');">
+
+  <div class="hero-content">
+
+    <h2>Journeys & Explorations</h2>
+
+    <p>
+      Exploring Places, Discovering History
+      and Preserving Heritage.
+    </p>
+
+    <p>
+      A personal journey through temples, historical places,
+      archaeological sites and cultural landscapes.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+     EXPLORE CATEGORIES
+================================= -->
+
+<section class="explorations-section">
+
+  <h2>Explore Our Journeys</h2>
+
+  <p>
+    Discover places, explore their history and experience
+    the richness of our cultural heritage.
+  </p>
+
+  <div class="exploration-grid">
+
+    <div class="exploration-card">
+
+      <img src="{{ '/assets/images/temple-card.jpg' | relative_url }}"
+           alt="Temple Explorations">
+
+      <div class="exploration-card-content">
+
+        <h3>Temple Explorations</h3>
+
+        <p>
+          Exploring temples, architecture, sculptures,
+          inscriptions and their historical significance.
+        </p>
+
+        <a href="{{ '/temples/' | relative_url }}">
+          Explore Temples →
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="exploration-card">
+
+      <img src="{{ '/assets/images/historical-card.jpg' | relative_url }}"
+           alt="Historical and Archaeological Sites">
+
+      <div class="exploration-card-content">
+
+        <h3>Historical & Archaeological Sites</h3>
+
+        <p>
+          Discovering forts, monuments, ancient settlements,
+          caves and archaeological remains.
+        </p>
+
+        <a href="{{ '/historical-places/' | relative_url }}">
+          Explore Historical Places →
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="exploration-card">
+
+      <img src="{{ '/assets/images/journeys-card.jpg' | relative_url }}"
+           alt="Travel Diaries">
+
+      <div class="exploration-card-content">
+
+        <h3>Travel Diaries</h3>
+
+        <p>
+          Personal experiences, travel narratives,
+          observations and memorable journeys.
+        </p>
+
+        <a href="{{ '/diaries/' | relative_url }}">
+          Read Travel Diaries →
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+     RECENT EXPLORATIONS
+================================= -->
+
+<section class="recent-section">
+
+  <h2>Recent Explorations</h2>
+
+  <p>
+    A chronological collection of places visited
+    and experiences documented.
+  </p>
+
+  <div class="recent-grid">
+
+    {% assign recent_posts = site.posts | limit: 6 %}
+
+    {% if recent_posts.size > 0 %}
+
+      {% for post in recent_posts %}
+
+        <div class="recent-item">
+
+          <h3>
+            <a href="{{ post.url | relative_url }}">
+              {{ post.title }}
+            </a>
+          </h3>
+
+          <p>
+            {{ post.date | date: "%d %B %Y" }}
+          </p>
+
+          <p>
+            {{ post.excerpt | strip_html | truncate: 140 }}
+          </p>
+
+          <a href="{{ post.url | relative_url }}">
+            Read More →
+          </a>
+
+        </div>
+
+      {% endfor %}
+
+    {% else %}
+
+      <p>
+        Exploration stories and travel experiences
+        will appear here.
+      </p>
+
+    {% endif %}
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+     EXPLORE BY LOCATION
+================================= -->
+
+<section class="location-section">
+
+  <h2>Discover by Location</h2>
+
+  <p>
+    Explore places across different geographical regions.
+  </p>
+
+  <div class="location-list">
+
+    <span>Tamil Nadu</span>
+    <span>Kerala</span>
+    <span>Karnataka</span>
+    <span>Andhra Pradesh</span>
+    <span>Other Indian States</span>
+    <span>International Explorations</span>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+     HERITAGE FEATURE
+================================= -->
+
+<section class="heritage-section">
+
+  <h2>Discover Our Heritage</h2>
+
+  <p>
+    Every historical place has a story to tell.
+    Every monument reflects the knowledge, creativity
+    and cultural traditions of its time.
+  </p>
+
+  <p>
+    Through these explorations, we seek to document
+    architectural excellence, historical narratives,
+    archaeological evidence and cultural traditions.
+  </p>
+
+</section>
+
+
+<!-- =================================
+     PHOTO STORIES
+================================= -->
+
+<section class="photo-section">
+
+  <h2>Visual Explorations</h2>
+
+  <p>
+    Glimpses of places, monuments and landscapes
+    captured during our journeys.
+  </p>
+
+  <div class="gallery-grid">
+
+    <img src="{{ '/assets/images/temple-card.jpg' | relative_url }}"
+         alt="Temple architecture">
+
+    <img src="{{ '/assets/images/historical-card.jpg' | relative_url }}"
+         alt="Historical monument">
+
+    <img src="{{ '/assets/images/journeys-card.jpg' | relative_url }}"
+         alt="Travel landscape">
+
+  </div>
+
+  <p>
+    <a href="{{ '/gallery/' | relative_url }}">
+      Visit Photo Gallery →
+    </a>
+  </p>
+
+</section>
