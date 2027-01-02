@@ -16,20 +16,43 @@ author:
 lang: en
 timezone: Asia/Kolkata
 
-# Build settings
+# =====================================
+# LANGUAGE SETTINGS
+# =====================================
+
+default_lang: en
+
+languages:
+  - code: en
+    label: "English"
+
+  - code: ta
+    label: "தமிழ்"
+
+# =====================================
+# BUILD SETTINGS
+# =====================================
+
 markdown: kramdown
 highlighter: rouge
 permalink: /:categories/:title/
 
-# Collections and defaults
+# =====================================
+# COLLECTIONS AND DEFAULTS
+# =====================================
+
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: article
+      lang: en
 
-# Exclude unnecessary files
+# =====================================
+# EXCLUDE UNNECESSARY FILES
+# =====================================
+
 exclude:
   - README.md
   - Gemfile
