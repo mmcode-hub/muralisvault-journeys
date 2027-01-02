@@ -432,6 +432,8 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .social-links a {
