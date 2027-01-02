@@ -1,19 +1,61 @@
+{% assign current_lang = page.lang | default: site.default_lang | default: 'en' %}
+
 <header class="site-header">
 
   <div class="header-container">
 
     <!-- Logo and Portal Identity -->
-    <div class="site-brand">
+    <div class="header-top">
 
-      <a href="{{ '/' | relative_url }}">
-        <img src="{{ '/assets/images/muralisvault-logo.png' | relative_url }}"
-             alt="MuralisVault Logo"
-             class="site-logo">
-      </a>
+      <div class="site-brand">
 
-      <div class="brand-text">
-        <h1>Journeys & Explorations</h1>
-        <p>Exploring Places, Discovering History and Preserving Heritage</p>
+        <a href="{{ '/' | relative_url }}">
+          <img src="{{ '/assets/images/muralisvault-logo.png' | relative_url }}"
+               alt="MuralisVault Logo"
+               class="site-logo">
+        </a>
+
+        <div class="brand-text">
+          {% if current_lang == 'ta' %}
+            <h1>பயணங்களும் தேடல்களும்</h1>
+            <p>இடங்களை ஆராய்ந்து, வரலாற்றைக் கண்டறிந்து, பாரம்பரியத்தைப் பாதுகாத்தல்</p>
+          {% else %}
+            <h1>Journeys & Explorations</h1>
+            <p>Exploring Places, Discovering History and Preserving Heritage</p>
+          {% endif %}
+        </div>
+
+      </div>
+
+      <!-- Language Switcher -->
+      <div class="language-switcher">
+
+        {% if current_lang == 'ta' %}
+
+          <a href="{{ page.translation_url | default: '/' | relative_url }}">
+            English
+          </a>
+
+          <span class="language-separator">|</span>
+
+          <span class="active-language" aria-current="true">
+            தமிழ்
+          </span>
+
+        {% else %}
+
+          <span class="active-language" aria-current="true">
+            English
+          </span>
+
+          <span class="language-separator">|</span>
+
+          <a href="{{ page.translation_url | default: '/ta/' | relative_url }}">
+            தமிழ்
+          </a>
+
+        {% endif %}
+
       </div>
 
     </div>
@@ -21,21 +63,29 @@
     <!-- Main Navigation -->
     <nav class="main-navigation">
 
-      <a href="{{ '/' | relative_url }}">Home</a>
+      {% if current_lang == 'ta' %}
 
-      <a href="{{ '/temples/' | relative_url }}">Temples</a>
+        <a href="{{ '/' | append: 'ta/' | relative_url }}">முகப்பு</a>
+        <a href="{{ '/ta/temples/' | relative_url }}">கோயில்கள்</a>
+        <a href="{{ '/ta/historical-places/' | relative_url }}">வரலாற்று இடங்கள்</a>
+        <a href="{{ '/ta/archaeological-sites/' | relative_url }}">தொல்லியல் தளங்கள்</a>
+        <a href="{{ '/ta/diaries/' | relative_url }}">பயணக் குறிப்புகள்</a>
+        <a href="{{ '/ta/heritage/' | relative_url }}">பண்பாட்டுப் பாரம்பரியம்</a>
+        <a href="{{ '/ta/gallery/' | relative_url }}">படத்தொகுப்பு</a>
+        <a href="{{ '/ta/about/' | relative_url }}">என்னைப் பற்றி</a>
 
-      <a href="{{ '/historical-places/' | relative_url }}">Historical Places</a>
+      {% else %}
 
-      <a href="{{ '/archaeological-sites/' | relative_url }}">Archaeological Sites</a>
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/temples/' | relative_url }}">Temples</a>
+        <a href="{{ '/historical-places/' | relative_url }}">Historical Places</a>
+        <a href="{{ '/archaeological-sites/' | relative_url }}">Archaeological Sites</a>
+        <a href="{{ '/diaries/' | relative_url }}">Travel Diaries</a>
+        <a href="{{ '/heritage/' | relative_url }}">Cultural Heritage</a>
+        <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
 
-      <a href="{{ '/diaries/' | relative_url }}">Travel Diaries</a>
-
-      <a href="{{ '/heritage/' | relative_url }}">Cultural Heritage</a>
-
-      <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
-
-      <a href="{{ '/about/' | relative_url }}">About</a>
+      {% endif %}
 
     </nav>
 
