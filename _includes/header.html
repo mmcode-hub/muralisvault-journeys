@@ -4,9 +4,10 @@
 
   <div class="header-container">
 
-    <!-- Logo and Portal Identity -->
+    <!-- TOP HEADER -->
     <div class="header-top">
 
+      <!-- Logo and Portal Identity -->
       <div class="site-brand">
 
         <a href="{{ '/' | relative_url }}">
@@ -27,45 +28,121 @@
 
       </div>
 
-      <!-- Language Switcher -->
-      <div class="language-switcher">
+      <!-- RIGHT SIDE: LANGUAGE, SEARCH AND SOCIAL LINKS -->
+      <div class="header-tools">
 
-        {% if current_lang == 'ta' %}
+        <!-- Language Switcher -->
+        <div class="language-switcher">
 
-          <a href="{{ page.translation_url | default: '/' | relative_url }}">
-            English
+          {% if current_lang == 'ta' %}
+
+            <a href="{{ page.translation_url | default: '/' | relative_url }}">
+              English
+            </a>
+
+            <span>|</span>
+
+            <span class="active-language" aria-current="true">
+              தமிழ்
+            </span>
+
+          {% else %}
+
+            <span class="active-language" aria-current="true">
+              English
+            </span>
+
+            <span>|</span>
+
+            <a href="{{ page.translation_url | default: '/ta/' | relative_url }}">
+              தமிழ்
+            </a>
+
+          {% endif %}
+
+        </div>
+
+        <!-- Search Box -->
+        <div class="site-search">
+
+          <input type="search"
+                 placeholder="{% if current_lang == 'ta' %}கட்டுரைகளைத் தேடுக...{% else %}Search articles...{% endif %}"
+                 aria-label="Search articles">
+
+          <button type="button" aria-label="Search">
+            &#128269;
+          </button>
+
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="social-links">
+
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/in/muralitalks"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24">
+              <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 10h4v11H3Zm7 0h3.8v1.5h.1c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.6 2.4 4.6 5.5V21h-4v-5.2c0-1.2 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7V21h-4Z"/>
+            </svg>
           </a>
 
-          <span class="language-separator">|</span>
-
-          <span class="active-language" aria-current="true">
-            தமிழ்
-          </span>
-
-        {% else %}
-
-          <span class="active-language" aria-current="true">
-            English
-          </span>
-
-          <span class="language-separator">|</span>
-
-          <a href="{{ page.translation_url | default: '/ta/' | relative_url }}">
-            தமிழ்
+          <!-- Facebook -->
+          <a href="https://facebook.com/muralioff"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+              <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8Z"/>
+            </svg>
           </a>
 
-        {% endif %}
+          <!-- X -->
+          <a href="https://x.com/muralinehru"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="X">
+            <svg viewBox="0 0 24 24">
+              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.7 5.6 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.7Zm-1.1 18h1.7L7.4 3.9H5.6Z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/muralioff"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+            </svg>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:mmezhind@gmail.com"
+             aria-label="Email">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm9 9L3 7v11h18V7Zm0-2 8-5H4Z"/>
+            </svg>
+          </a>
+
+          <!-- YouTube - Last Icon -->
+          <a href="https://www.youtube.com/@MuralisVault"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="YouTube - MuralisVault">
+            <svg viewBox="0 0 24 24">
+              <path d="M23 7a3 3 0 0 0-2.1-2.1C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7C.5 8.9.5 12 .5 12s0 3.1.5 5a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17c.5-1.9.5-5 .5-5s0-3.1-.5-5ZM9.5 15.5v-7l6 3.5Z"/>
+            </svg>
+          </a>
+
+        </div>
 
       </div>
 
     </div>
 
-    <!-- Main Navigation -->
+    <!-- MAIN NAVIGATION -->
     <nav class="main-navigation">
 
       {% if current_lang == 'ta' %}
 
-        <a href="{{ '/' | append: 'ta/' | relative_url }}">முகப்பு</a>
+        <a href="{{ '/ta/' | relative_url }}">முகப்பு</a>
         <a href="{{ '/ta/temples/' | relative_url }}">கோயில்கள்</a>
         <a href="{{ '/ta/historical-places/' | relative_url }}">வரலாற்று இடங்கள்</a>
         <a href="{{ '/ta/archaeological-sites/' | relative_url }}">தொல்லியல் தளங்கள்</a>
