@@ -2,6 +2,8 @@
 layout: default
 title: Temple Explorations
 description: Exploring the history, architecture and heritage of Indian temples.
+lang: en
+translation_url: /ta/temples/
 ---
 
 # Temple Explorations
