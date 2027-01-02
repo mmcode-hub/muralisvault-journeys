@@ -278,3 +278,62 @@ h1, h2, h3 {
     padding: 20px 15px;
   }
 }
+
+/* =================================
+   BILINGUAL LANGUAGE SWITCHER
+   ================================= */
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 15px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+}
+
+.language-switcher a {
+  color: var(--white);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.language-switcher a:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+.language-switcher .active-language {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.language-separator {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+  .header-top {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .language-switcher {
+    margin-bottom: 12px;
+  }
+
+}
